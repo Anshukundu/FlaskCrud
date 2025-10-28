@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block body %}
+<form action="/update/{{empp.sno}}" method="POST">
+    <input type="text" class="form-control" name="name" id="exampleFormControlInput1" 
+    value="{{empp.name}}" placeholder="name">
+    <input type="email" class="form-control" name="email" id="exampleFormControlInput1"
+                value="{{empp.email}}"   placeholder="xyz12@example.com"><br>
+    <button class="btn btn-primary">Submit</button>               
+</form>
+{% endblock body %}
+

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block body %}
+<p>This is home page</p>
+<div class="container my-3">
+    <div class="container">
+        <h1 class="text-center">Add new Employee</h1>
+    </div>
+    <div class="container">
+        <form action="/" method="POST">
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">Full name</label>
+                <input type="text" class="form-control" name="name" id="exampleFormControlInput1" placeholder="name">
+            </div>
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">Email Id</label>
+                <input type="email" class="form-control" name="email" id="exampleFormControlInput1"
+                    placeholder="xyz12@example.com">
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="container">
+    <div class="container">
+        <h2 class="text-center">All Employee Data</h2>
+    </div>
+    <div class="container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">S.No.</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Handle</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in all_emp %}
+                <tr>
+                    <th scope="row">{{loop.index}}</th>
+                    <td>{{i.name}}</td>
+                    <td>{{i.email}}</td>
+                    <td>
+                        <a href="/update/{{i.sno}}" type="btn" class="btn btn-primary btn-sm">Update</a>
+                        <a href="/delete/{{i.sno}}" type="btn" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+{% endblock body %}
